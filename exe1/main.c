@@ -24,11 +24,10 @@ void i2c_task(void *p) {
     gpio_pull_up(I2C_SDA_GPIO);
     gpio_pull_up(I2C_SCL_GPIO);
 
-    i2c_write_u8(MPUREG_PWR_MGMT_1, 0x80);   // reset
-    vTaskDelay(pdMS_TO_TICKS(10));           // curto: o teste espera cedo
-
-    i2c_write_u8(MPUREG_PWR_MGMT_1, 0x00);   // wake (SLEEP=0, clock interno)
-    i2c_write_u8(MPUREG_ACCEL_CONFIG, 0x08); // AFS_SEL=01 -> ±4g
+    i2c_write_u8(MPUREG_PWR_MGMT_1, 0x80);
+    vTaskDelay(pdMS_TO_TICKS(100));
+    i2c_write_u8(MPUREG_PWR_MGMT_1, 0x01);
+    i2c_write_u8(MPUREG_ACCEL_CONFIG, 0x08);
 
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(200));

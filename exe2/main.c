@@ -11,8 +11,8 @@
 #include "mpu6050.h"
 
 const int I2C_CHIP_ADDRESS = 0x68;
-const int I2C_SDA_GPIO = 20;
-const int I2C_SCL_GPIO = 21;
+const int I2C_SDA_GPIO = 20;   
+const int I2C_SCL_GPIO = 21;  
 
 void i2c_task(void *p) {
     i2c_init(i2c_default, 400 * 1000);
@@ -23,23 +23,22 @@ void i2c_task(void *p) {
 
     vTaskDelay(pdMS_TO_TICKS(100));
 
-    uint8_t buf[1];
-    uint8_t reg;
+    uint8_t buffer[1];
+    uint8_t reg_address;
 
-    reg = 0x6B;
-    buf[0] = 0x01;
-    i2c_write_blocking(i2c_default, I2C_CHIP_ADDRESS, (uint8_t[]){reg, buf[0]}, 2, false);
-    vTaskDelay(pdMS_TO_TICKS(10));
+    uint8_t wake_buf[2] = { MPUREG_PWR_MGMT_1, 0x01 };
+    i2c_write_blocking(i2c_default, I2C_CHIP_ADDRESS, wake_buf, 2, false);
+    vTaskDelay(pdMS_TO_TICKS(5));
 
-    reg = 0x75;
-    i2c_write_blocking(i2c_default, I2C_CHIP_ADDRESS, &reg, 1, true);
-    i2c_read_blocking(i2c_default,  I2C_CHIP_ADDRESS, buf, 1, false);
-    printf("WHOAMI: 0x%02X \n", buf[0]);
+    reg_address = 0x75;
+    i2c_write_blocking(i2c_default, I2C_CHIP_ADDRESS, &reg_address, 1, true);
+    i2c_read_blocking(i2c_default,  I2C_CHIP_ADDRESS, buffer, 1, false);
+    printf("WHOAMI: 0x%X \n", buffer[0]);
 
-    reg = 0x38;
-    i2c_write_blocking(i2c_default, I2C_CHIP_ADDRESS, &reg, 1, true);
-    i2c_read_blocking(i2c_default,  I2C_CHIP_ADDRESS, buf, 1, false);
-    printf("INT_ENABLE: 0x%02X \n", buf[0]);
+    reg_address = 0x38;
+    i2c_write_blocking(i2c_default, I2C_CHIP_ADDRESS, &reg_address, 1, true);
+    i2c_read_blocking(i2c_default,  I2C_CHIP_ADDRESS, buffer, 1, false);
+    printf("INT_ENABLE: 0x%X \n", buffer[0]);
 
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(200));
