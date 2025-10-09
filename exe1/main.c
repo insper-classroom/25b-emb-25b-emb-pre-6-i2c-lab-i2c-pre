@@ -30,7 +30,7 @@ void i2c_task(void *p) {
     vTaskDelay(pdMS_TO_TICKS(100));
 
     buf_write[0] = MPUREG_ACCEL_CONFIG; 
-    buf_write[1] = 0x08;                
+    buf_write[1] = 0x08; // AFS_SEL = 01 -> ±4g
     i2c_write_blocking(i2c_default, I2C_CHIP_ADDRESS, buf_write, 2, false);
 
     while (1) {

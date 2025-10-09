@@ -21,12 +21,8 @@ void i2c_task(void *p) {
     gpio_pull_up(I2C_SDA_GPIO);
     gpio_pull_up(I2C_SCL_GPIO);
 
-    uint8_t buffer[6];
-
-    uint8_t reg_address = 0x75;
-    i2c_write_blocking(i2c_default, I2C_CHIP_ADDRESS, &reg_address, 1, true);
-    i2c_read_blocking(i2c_default, I2C_CHIP_ADDRESS, buffer, 1, false);
-    printf("WHOAMI: 0x%X \n", buffer[0]);
+    uint8_t buffer[1];
+    uint8_t reg_address;
 
     reg_address = 0x38;
     i2c_write_blocking(i2c_default, I2C_CHIP_ADDRESS, &reg_address, 1, true);

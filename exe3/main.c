@@ -26,7 +26,7 @@ void i2c_task(void *p) {
     i2c_write_blocking(i2c_default, BMP280_ADDR, &reg, 1, true);
     i2c_read_blocking (i2c_default, BMP280_ADDR, buffer, 1, false);
 
-    printf("BMP280 ID: 0x%x \n", buffer[0]);
+    printf("BMP280 ID: 0x%X \n", buffer[0]);
 
     while (1) vTaskDelay(pdMS_TO_TICKS(200));
 }
