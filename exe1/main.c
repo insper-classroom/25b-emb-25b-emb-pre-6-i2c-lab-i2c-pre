@@ -36,6 +36,10 @@ void i2c_task(void *p) {
     buf_write[1] = 0x08;
     i2c_write_blocking(i2c_default, I2C_CHIP_ADDRESS, buf_write, 2, false);
 
+    gpio_init(PICO_DEFAULT_LED_PIN);
+    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
+    gpio_put(PICO_DEFAULT_LED_PIN, 1);
+
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(200));
     }

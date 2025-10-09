@@ -9,7 +9,7 @@
 #include "hardware/gpio.h"
 #include "hardware/i2c.h"
 
-const int BMP280_ADDRESS = 0x76;   // usar 0x77 se o SDO estiver em VCC
+const int BMP280_ADDRESS = 0x76;
 const int I2C_SDA_GPIO   = 20;
 const int I2C_SCL_GPIO   = 21;
 
@@ -20,13 +20,15 @@ void i2c_task(void *p) {
     gpio_pull_up(I2C_SDA_GPIO);
     gpio_pull_up(I2C_SCL_GPIO);
 
-    uint8_t who_reg = 0xD0;
-    uint8_t id = 0;
+    vTaskDelay(pdMS_TO_TICKS(100));
 
-    i2c_write_blocking(i2c_default, BMP280_ADDRESS, &who_reg, 1, true);
-    i2c_read_blocking(i2c_default,  BMP280_ADDRESS, &id,      1, false);
+    uint8_t reg = 0xD0;
+    uint8_t id  = 0;
 
-    printf("BMP280 ID: 0x%X \n", id);
+    i2c_write_blocking(i2c_default, BMP280_ADDRESS, &reg, 1, true);
+    i2c_read_blocking(i2c_default, BMP280_ADDRESS, &id, 1, false);
+
+    printf("BMP280 ID: 0x%02X \n", id);
 
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(200));
@@ -36,7 +38,7 @@ void i2c_task(void *p) {
 int main() {
     stdio_init_all();
 
-    xTaskCreate(i2c_task, "i2c task", 4095, NULL, 1, NULL);
+    xTaskCreate(i2c_task, "i2c task", 4096, NULL, 1, NULL);
     vTaskStartScheduler();
 
     while (true) {
