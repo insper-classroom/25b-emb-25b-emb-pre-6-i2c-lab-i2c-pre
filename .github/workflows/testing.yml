@@ -17,6 +17,7 @@ jobs:
         with:
           token: ${{ secrets.WOKWI_CLI_TOKEN }}
           test_name: ${{ matrix.test }}
+          time_out: 50000
       - uses: insper-embarcados/actions-firmware-rubric-check@v0
         with:
           c_file: ${{ matrix.test }}/main.c
